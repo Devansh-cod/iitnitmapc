@@ -1,0 +1,89 @@
+Build a world-class, production-grade, SEO-optimized, globally scalable web platform named “IIT–NIT Interactive Map 2025” — a full-stack interactive data visualization and educational search engine built by a JEE 2026 aspirant — that displays all 23 IITs and 31 NITs of India with their coordinates, NIRF 2025 ranks, and JoSAA 2025 OPEN (Gender-Neutral) CSE cutoffs.  
+
+→ CORE OBJECTIVE:
+Create a visually stunning, mobile-first, two-finger zoomable Leaflet-based India map where every IIT/NIT marker (short name: IITB, NITW, etc.) reveals a floating animated info card upon click, showing institute name, NIRF rank, cutoff details, and a ‘More Info’ button. The info card should appear at top-right with smooth animation and close with an ❌ button.  
+
+→ USER INTERACTION:
+Allow map dragging with one finger, zoom with two fingers, responsive resizing, dark/light map themes, fuzzy search (Fuse.js) for institutes, filters by type (IIT/NIT) and cutoff range, and a persistent bottom-right footer attribution styled like Leaflet’s default, reading:
+“Leaflet | © OpenStreetMap contributors · Built by a JEE 2026 aspirant — Wish me luck 🙏 (<global counter>)”
+where the counter increases in real-time globally whenever any visitor clicks the “Wish me luck” link, triggering confetti animation.
+
+→ DATA:
+Automatically parse the uploaded PDFs (iitdata.pdf, nitdata.pdf) to extract all institute data, normalizing into canonical JSON schema:
+{
+ "id": "IITB",
+ "short": "IITB",
+ "name": "Indian Institute of Technology Bombay",
+ "type": "IIT",
+ "lat": 19.1334,
+ "lon": 72.9133,
+ "nirf": 4,
+ "cse_open": 1,
+ "cse_close": 66,
+ "source": "iitdata.pdf",
+ "last_updated": "2025-11-06"
+}
+Store JSON under /data/institutes.json.  
+
+→ FRONTEND TECH:
+Use Vite + React + TypeScript + Leaflet + MarkerCluster + Leaflet Gesture Handling, with TailwindCSS for styling, responsive design (mobile-first), and PWA features (manifest, service worker, installable app). Include smooth CSS transitions, hover tooltips, skeleton loading states, and accessibility support (ARIA labels, keyboard navigation).
+
+→ BACKEND:
+Deploy a Cloudflare Worker (serverless) to maintain a global wish counter using KV storage (key: “global_wish_count”) and a REST API (/wish GET + POST). Fetch this counter in frontend via JS, updating live after each click. Optional: integrate Supabase/PostgreSQL for analytics and dataset storage.
+
+→ SEO & DISCOVERABILITY:
+Implement complete SEO suite — <title>, <meta description>, <meta keywords>, <canonical>, OpenGraph/Twitter tags, JSON-LD structured data (“EducationalOccupationalProgram”), hidden crawlable <h1> and <p> in body for indexing, auto-generated sitemap.xml and robots.txt, and pre-render meta tags dynamically for each institute.  
+Example title: “IIT & NIT Interactive Map 2025 – NIRF Rankings & JoSAA Cutoffs (Open Gender-Neutral)”  
+Description: “Explore all IITs and NITs in India on one map with 2025 NIRF ranks and JoSAA Computer Science Engineering cutoffs. Built by a JEE 2026 aspirant.”  
+Include FAQ section and OG image previews (auto-generated using Puppeteer).
+
+→ DEPLOYMENT:
+Use GitHub Actions for CI/CD: on push to main, lint, test, build, and deploy to Cloudflare Pages with custom domain (iitnitmap.in). Include automatic Cloudflare cache invalidation post-deploy. Infrastructure as code via Terraform (Cloudflare Pages + KV + Worker).  
+
+→ ANALYTICS:
+Integrate Google Analytics (GA4), Google Search Console, Cloudflare Analytics, and Sentry error logging. Add a “stats” endpoint to fetch wish count history for visualization.  
+
+→ PERFORMANCE:
+Achieve 95+ Lighthouse score on desktop/mobile. Lazy-load map tiles, minify assets, enable HTTP/3, Brotli compression, CDN caching, and preconnect hints. Optimize marker clustering and JSON fetch times.
+
+→ CONTENT STRATEGY:
+Add hidden text blocks for long-tail queries (“IIT NIT map cutoff 2025”, “Interactive JoSAA map”, “NIRF IIT 2025 ranks”). Add six blog pages (SEO-optimized) for keyword coverage.  
+
+→ UI DETAILS:
+Use modern glassmorphism or soft neumorphism style, rounded corners (12px+), subtle shadows, minimal gradient backgrounds. Floating top-right panel with translucent background (blur 8px). Animate marker clicks with scale + bounce.
+
+→ ACCESSIBILITY:
+Add ARIA attributes, focus indicators, keyboard navigation, and color contrast compliance (WCAG 2.1 AA).
+
+→ LOCALIZATION:
+Base language English, structure for Hindi or regional language expansion (JSON translation keys).
+
+→ SOCIAL:
+Add social share meta + buttons, OG preview image (`assets/og-image.png`), Twitter card support.  
+Add “Share this map” feature copying URL.
+
+→ TESTING:
+Include automated E2E (Playwright) test for: map load, search IITB, click marker, info card appears, close works, wish counter increments.  
+Add Lighthouse CI to enforce performance >= 90.
+
+→ CI/CD AUTOMATION:
+.github/workflows/deploy.yml triggers Cloudflare Pages deployment + Worker publish + sitemap submission to GSC. Include `wrangler publish` step for Worker and Terraform apply for infra.
+
+→ MONITORING & ALERTS:
+Set Sentry for frontend errors, Cloudflare Worker logs for backend, Slack webhook for failures, daily health-check pings.
+
+→ FUTURE EXTENSIONS:
+Integrate “Compare Institutes” (multi-select), “Rank predictor” (mock input), “Dark Mode toggle”, “Blog index page”, and “Download CSV” button for cutoffs.  
+Later expansions: “IIT–NIT Placement Map”, “College Bus Routes”, “Hostel Guide”.
+
+→ DOMAIN & BRANDING:
+Domain: `iitnitmap.in` (SSL via Cloudflare), Favicon: custom IIT/NIT logo blend.  
+Tagline: “Every IIT & NIT at your fingertips — by a JEE 2026 dreamer.”  
+Logo text: “IIT–NIT MAP 2025”.
+
+→ FINAL DELIVERABLE:
+A fast, SEO-optimized, mobile-friendly, PWA interactive website with map, institute data, global wish counter, analytics, structured metadata, and content strategy ready for top Google ranking.  
+Verify through Google Search Console, submit sitemap, test indexing, and launch press release / Reddit / Quora / LinkedIn posts for backlink amplification.
+
+→ ONE-LINE EXECUTION SUMMARY:
+"Generate, optimize, and deploy a full-stack, globally accessible IIT–NIT Interactive Map 2025 web app with complete data ingestion, analytics, SEO, PWA, wish counter, and CI/CD automation, designed for top Google ranking and powered by Leaflet, React, and Cloudflare, authored by a JEE 2026 aspirant."
